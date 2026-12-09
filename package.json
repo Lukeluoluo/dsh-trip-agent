@@ -1,0 +1,90 @@
+{
+  "name": "dsh-trip-agent",
+  "version": "1.0.1",
+  "description": "旅行规划插件：查天气、真实 POI 与差评、真实路网耗时、实时机票酒店门票火车余票，两阶段生成分钟级行程并导出离线 HTML 攻略。",
+  "main": "dist/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "config": {
+      "AMAP_API_KEY": {
+        "type": "string",
+        "description": "高德地图 Web服务 API Key（用于POI搜索和路线规划）"
+      },
+      "TUNIU_API_KEY": {
+        "type": "string",
+        "description": "途牛 MCP API Key（用于酒店/机票/门票实时报价）"
+      },
+      "TAVILY_API_KEY": {
+        "type": "string",
+        "description": "Tavily API Key（用于搜索全网真实评价和差评）"
+      },
+      "QWEATHER_API_KEY": {
+        "type": "string",
+        "description": "和风天气 API Key（用于查询天气预报）"
+      },
+      "QWEATHER_HOST": {
+        "type": "string",
+        "description": "和风天气专属 API Host（例如: xxxx.re.qweatherapi.com）"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "旅行规划",
+    "旅游攻略",
+    "行程规划",
+    "行程助手",
+    "旅游助手",
+    "旅行助手",
+    "自由行",
+    "机票",
+    "航班",
+    "景点推荐",
+    "酒店",
+    "路线",
+    "火车票查询",
+    "天气预报",
+    "travel",
+    "itinerary",
+    "trip-planner",
+    "travel-agent"
+  ],
+  "author": "Luckluoluo (https://github.com/Lukeluoluo)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lukeluoluo/dsh-trip-agent.git"
+  },
+  "homepage": "https://github.com/Lukeluoluo/dsh-trip-agent",
+  "bugs": {
+    "url": "https://github.com/Lukeluoluo/dsh-trip-agent/issues"
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-tools": "^0.0.1-rc.1",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
